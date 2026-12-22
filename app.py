@@ -19,350 +19,365 @@ st.set_page_config(
 st.markdown("""
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400&family=Public+Sans:wght@400;500;600;700&display=swap');
 
-    /* =========================================================================
-       TYPOGRAPHY CONFIGURATION (3-Role Font System)
-       To switch font pairing easily, update the CSS variables in this :root block:
-       
-       Active Setup:
-       - Heading: Space Grotesk
-       - Body / UI: Inter
-       - Monospace: JetBrains Mono
-       
-       Alternative Pairings (switchable in one place):
-       - Option 1 (Friendly SaaS):   'Plus Jakarta Sans' / 'DM Sans' / 'Fira Code'
-       - Option 2 (Futuristic):      'Sora' / 'Manrope' / 'IBM Plex Mono'
-       - Option 3 (Soft / Beginner): 'Outfit' / 'Nunito Sans' / 'Source Code Pro'
-       ========================================================================= */
+    /* DejaCode — problem-set index: graph paper, ink, proposition blue and theorem red. */
     :root {
-        --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        --paper: #F6F7F9;
+        --sheet: #FFFFFF;
+        --ink: #14181F;
+        --ink-soft: #33404F;
+        --muted: #5B6470;
+        --faint: #8A93A0;
+        --rule: #C9D2DD;
+        --rule-soft: #E3E7EC;
+        --blue: #2456A6;
+        --blue-deep: #1B427E;
+        --blue-tint: #EAF1FA;
+        --red: #B23A2C;
+        --ochre: #A86A12;
+        --teal: #1F6F6B;
+        --plum: #6B3F7A;
+        --font-serif: 'Literata', Georgia, 'Times New Roman', serif;
+        --font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
-    /* === 1. GLOBAL LAYOUT & NEUTRAL CANVAS === */
+    /* 1. Graph-paper canvas */
     html, body, [data-testid="stAppViewContainer"] {
-        background-color: #F5F6FA !important;
-        color: #1E293B !important;
+        background-color: var(--paper) !important;
+        background-image:
+            linear-gradient(rgba(36, 86, 166, 0.045) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(36, 86, 166, 0.045) 1px, transparent 1px);
+        background-size: 24px 24px;
+        color: var(--ink) !important;
         font-family: var(--font-body) !important;
         -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
     }
-    
-    /* Cap max content width and trim excessive top margin */
     .block-container {
-        max-width: 1200px !important;
-        padding-top: 1.6rem !important;
-        padding-bottom: 2.5rem !important;
-        padding-left: 2rem !important;
-        padding-right: 2rem !important;
+        max-width: 1180px !important;
+        padding-top: 1.9rem !important;
+        padding-bottom: 3rem !important;
+        padding-left: 2.2rem !important;
+        padding-right: 2.2rem !important;
     }
+    header[data-testid="stHeader"] { background: transparent !important; }
 
-    /* === 2. SIDEBAR DARK GRADIENT & ACCENTS === */
+    /* 2. Sidebar — index card column */
     section[data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #0F172A 0%, #1E1B4B 100%) !important;
-        border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+        background: #FCFCFB !important;
+        border-right: 1px solid var(--rule) !important;
     }
     section[data-testid="stSidebar"] > div {
         background: transparent !important;
-        padding-top: 1.8rem !important;
+        padding-top: 1.6rem !important;
     }
-    section[data-testid="stSidebar"] hr {
-        border-color: rgba(255, 255, 255, 0.12) !important;
-        margin: 1.2rem 0 !important;
+    .sidebar-title {
+        font-family: var(--font-serif) !important;
+        font-size: 1.65rem !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.015em !important;
+        color: var(--ink) !important;
+        margin: 0 !important;
+        line-height: 1.1 !important;
     }
-    
-    /* Sidebar Translucent Metric Panels with Teal Left Border */
+    .sidebar-subtitle {
+        font-family: var(--font-body) !important;
+        font-size: 0.82rem !important;
+        color: var(--muted) !important;
+        margin-top: 5px !important;
+        line-height: 1.45 !important;
+    }
+    .side-rule {
+        height: 5px;
+        border-top: 1px solid var(--ink);
+        border-bottom: 1px solid var(--ink);
+        margin: 0.95rem 0 1.25rem;
+    }
     section[data-testid="stSidebar"] div[data-testid="stMetric"] {
-        background: rgba(255, 255, 255, 0.06) !important;
-        border: 1px solid rgba(255, 255, 255, 0.12) !important;
-        border-left: 4px solid #14B8A6 !important;
-        border-radius: 10px !important;
-        padding: 10px 14px !important;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15) !important;
-        margin-bottom: 10px !important;
+        background: transparent !important;
+        border: none !important;
+        border-left: 2px solid var(--blue) !important;
+        border-radius: 0 !important;
+        padding: 1px 0 1px 12px !important;
+        box-shadow: none !important;
+        margin-bottom: 14px !important;
     }
     section[data-testid="stSidebar"] div[data-testid="stMetricLabel"] * {
-        color: #94A3B8 !important;
+        color: var(--muted) !important;
         font-family: var(--font-body) !important;
-        font-size: 0.72rem !important;
-        font-weight: 600 !important;
-        text-transform: uppercase !important;
-        letter-spacing: 0.06em !important;
+        font-size: 0.78rem !important;
+        font-weight: 500 !important;
+        text-transform: none !important;
+        letter-spacing: 0 !important;
     }
     section[data-testid="stSidebar"] div[data-testid="stMetricValue"] * {
-        color: #F8FAFC !important;
-        font-family: var(--font-heading) !important;
-        font-size: 1.45rem !important;
-        font-weight: 700 !important;
-        letter-spacing: -0.02em !important;
+        color: var(--ink) !important;
+        font-family: var(--font-serif) !important;
+        font-size: 1.65rem !important;
+        font-weight: 600 !important;
+        letter-spacing: -0.015em !important;
         font-variant-numeric: tabular-nums !important;
     }
+    section[data-testid="stSidebar"] p,
+    section[data-testid="stSidebar"] span,
+    section[data-testid="stSidebar"] .stMarkdown p {
+        color: var(--ink-soft) !important;
+        font-family: var(--font-body) !important;
+        line-height: 1.5 !important;
+    }
+    .sidebar-footer {
+        font-family: var(--font-body) !important;
+        font-size: 0.76rem !important;
+        color: var(--muted) !important;
+        line-height: 1.55 !important;
+        border-top: 1px solid var(--rule-soft);
+        padding-top: 1rem;
+        margin-top: 1.6rem;
+    }
+    .sidebar-footer a {
+        color: var(--blue) !important;
+        text-decoration: underline !important;
+        text-underline-offset: 2px;
+        font-weight: 600 !important;
+    }
 
-    /* === 3. TYPOGRAPHY & TYPE SCALE (SCOPED TO MAIN AREA) === */
-    /* Headings: Space Grotesk, bold with tight letter-spacing */
-    .main h1, .main h2, .main h3, .main h4, .main h5, .main h6,
-    .main .stMarkdown h1, .main .stMarkdown h2, .main .stMarkdown h3, .main .stMarkdown h4,
-    [data-testid="stMain"] h1, [data-testid="stMain"] h2, [data-testid="stMain"] h3,
-    [data-testid="stAppViewContainer"] > section:not([data-testid="stSidebar"]) h1,
-    [data-testid="stAppViewContainer"] > section:not([data-testid="stSidebar"]) h2 {
-        color: #0F172A !important;
-        font-family: var(--font-heading) !important;
+    /* 3. Page header & headings */
+    .page-head {
+        border-bottom: 3px double var(--ink);
+        padding-bottom: 1.05rem;
+        margin-bottom: 0.35rem;
+    }
+    .page-title {
+        font-family: var(--font-serif) !important;
+        font-size: 2.05rem !important;
         font-weight: 700 !important;
         letter-spacing: -0.02em !important;
-    }
-    
-    .page-title {
-        font-family: var(--font-heading) !important;
-        font-size: 1.85rem !important;
-        font-weight: 800 !important;
-        letter-spacing: -0.025em !important;
-        line-height: 1.2 !important;
-        color: #0F172A !important;
+        line-height: 1.15 !important;
+        color: var(--ink) !important;
         margin: 0 !important;
     }
     .page-subtitle {
         font-family: var(--font-body) !important;
-        font-size: 0.93rem !important;
-        color: #64748B !important;
-        margin-top: 4px !important;
+        font-size: 0.97rem !important;
+        color: var(--muted) !important;
+        margin-top: 8px !important;
         margin-bottom: 0 !important;
-        line-height: 1.55 !important;
+        max-width: 70ch;
+        line-height: 1.6 !important;
+    }
+    .page-title, .page-title *,
+    .sidebar-title, .sidebar-title *,
+    .section-heading, .section-heading *,
+    .problem-title, .problem-title *,
+    .comp-metric-val, .comp-metric-val * {
+        font-family: var(--font-serif) !important;
+    }
+    .main .page-title, .main .page-title *,
+    .main .section-heading, .main .section-heading *,
+    .main .problem-title, .main .problem-title *,
+    .main .comp-metric-val, .main .comp-metric-val *,
+    section[data-testid="stSidebar"] .sidebar-title,
+    section[data-testid="stSidebar"] .sidebar-title * {
+        font-family: var(--font-serif) !important;
     }
     .section-heading {
-        font-family: var(--font-heading) !important;
-        font-size: 1.12rem !important;
-        font-weight: 700 !important;
-        color: #0F172A !important;
-        letter-spacing: -0.015em !important;
-        line-height: 1.35 !important;
+        font-family: var(--font-serif) !important;
+        font-size: 1.22rem !important;
+        font-weight: 600 !important;
+        color: var(--ink) !important;
+        letter-spacing: -0.01em !important;
+        line-height: 1.3 !important;
     }
-
-    /* Body Text: Inter, comfortable line-height 1.55 */
+    .main h1, .main h2, .main h3, .main h4, .main h5,
+    [data-testid="stMain"] h1, [data-testid="stMain"] h2, [data-testid="stMain"] h3, [data-testid="stMain"] h4 {
+        color: var(--ink) !important;
+        font-family: var(--font-serif) !important;
+        font-weight: 600 !important;
+        letter-spacing: -0.01em !important;
+    }
     .main p, .main span, .main label,
     .main .stMarkdown p,
     [data-testid="stMain"] p, [data-testid="stMain"] span,
-    [data-testid="stAppViewContainer"] > section:not([data-testid="stSidebar"]) p,
     [data-testid="stWidgetLabel"] label,
     [data-testid="stWidgetLabel"] p {
-        color: #334155 !important;
+        color: var(--ink-soft) !important;
         font-family: var(--font-body) !important;
         line-height: 1.55 !important;
     }
     .main .stCaption, [data-testid="stMain"] .stCaption {
-        color: #64748B !important;
+        color: var(--muted) !important;
         font-family: var(--font-body) !important;
-        font-size: 0.85rem !important;
-        line-height: 1.5 !important;
+        font-size: 0.87rem !important;
+        line-height: 1.55 !important;
     }
 
-    /* === SIDEBAR TYPOGRAPHY SPECIFIC OVERRIDES === */
-    section[data-testid="stSidebar"] h1,
-    section[data-testid="stSidebar"] h2,
-    section[data-testid="stSidebar"] h3,
-    section[data-testid="stSidebar"] h4,
-    section[data-testid="stSidebar"] .stMarkdown h1,
-    section[data-testid="stSidebar"] .stMarkdown h2,
-    section[data-testid="stSidebar"] .stMarkdown h3,
-    section[data-testid="stSidebar"] .stMarkdown h4,
-    section[data-testid="stSidebar"] .sidebar-title {
-        color: #FFFFFF !important;
-        font-family: var(--font-heading) !important;
-        letter-spacing: -0.025em !important;
-    }
-    section[data-testid="stSidebar"] p,
-    section[data-testid="stSidebar"] span,
-    section[data-testid="stSidebar"] label,
-    section[data-testid="stSidebar"] .stMarkdown p,
-    section[data-testid="stSidebar"] .sidebar-subtitle {
-        color: #CBD5E1 !important;
-        font-family: var(--font-body) !important;
-        line-height: 1.5 !important;
-    }
-    section[data-testid="stSidebar"] .sidebar-footer {
-        color: #94A3B8 !important;
-        font-family: var(--font-body) !important;
-        font-size: 0.74rem !important;
-        line-height: 1.5 !important;
-    }
-    section[data-testid="stSidebar"] .sidebar-footer a {
-        color: #818CF8 !important;
-        text-decoration: none !important;
-        font-weight: 600 !important;
-        font-family: var(--font-body) !important;
-    }
-    section[data-testid="stSidebar"] .stCaption {
-        color: #94A3B8 !important;
-        font-family: var(--font-body) !important;
-    }
-
-    /* === 4. PILL TABS NAVIGATION === */
+    /* 4. Underlined tabs */
     .stTabs [data-baseweb="tab-list"] {
-        gap: 10px !important;
+        gap: 28px !important;
         background-color: transparent !important;
-        padding: 4px 0 16px 0 !important;
-        border-bottom: none !important;
+        padding: 0 !important;
+        border-bottom: 1px solid var(--rule) !important;
     }
     .stTabs [data-baseweb="tab"] {
-        background-color: #FFFFFF !important;
-        border: 1px solid #E2E8F0 !important;
-        border-radius: 22px !important;
-        padding: 8px 22px !important;
-        font-family: var(--font-body) !important;
-        font-weight: 500 !important;
-        font-size: 0.90rem !important;
-        color: #64748B !important;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
-        transition: all 0.15s ease-in-out !important;
-    }
-    .stTabs [data-baseweb="tab"]:hover {
-        color: #1E293B !important;
-        border-color: #CBD5E1 !important;
-    }
-    .stTabs [aria-selected="true"] {
-        background-color: #6366F1 !important;
-        color: #FFFFFF !important;
+        background-color: transparent !important;
+        border: none !important;
+        border-bottom: 2px solid transparent !important;
+        border-radius: 0 !important;
+        padding: 10px 2px !important;
         font-family: var(--font-body) !important;
         font-weight: 600 !important;
-        border-color: #6366F1 !important;
-        box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3) !important;
+        font-size: 0.93rem !important;
+        color: var(--muted) !important;
+        box-shadow: none !important;
     }
-    /* Suppress default underline bar */
+    .stTabs [data-baseweb="tab"]:hover { color: var(--ink) !important; }
+    .stTabs [aria-selected="true"] {
+        background-color: transparent !important;
+        color: var(--ink) !important;
+        border-bottom: 2px solid var(--red) !important;
+        box-shadow: none !important;
+    }
     .stTabs [data-baseweb="tab-highlight"],
-    .stTabs [data-baseweb="tab-border"] {
-        display: none !important;
-    }
+    .stTabs [data-baseweb="tab-border"] { display: none !important; }
 
-    /* === 5. WHITE CARDS, PANELS & CONTAINERS === */
+    /* 5. Sheets, index cards & controls */
     .white-card {
-        background: #FFFFFF;
-        border: 1px solid #E3E7F0;
-        border-radius: 12px;
+        background: var(--sheet);
+        border: 1px solid var(--rule);
+        border-left: 3px solid var(--red);
+        border-radius: 2px;
         padding: 16px 20px;
         margin-bottom: 12px;
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
-        transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .white-card:hover {
-        border-color: #CBD5E1;
-        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+    .white-card:hover { border-color: #A9B7C6; border-left-color: var(--red); }
+    .rank {
+        font-family: var(--font-mono) !important;
+        font-size: 0.72rem !important;
+        font-weight: 500 !important;
+        color: var(--faint) !important;
+        margin-right: 10px;
+        font-variant-numeric: tabular-nums !important;
     }
-    
     .control-card {
-        background: #FFFFFF;
-        border: 1px solid #E3E7F0;
-        border-radius: 12px;
+        background: var(--sheet);
+        border: 1px solid var(--rule);
+        border-radius: 2px;
         padding: 18px 20px;
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
     }
     .control-card-header {
         font-family: var(--font-body) !important;
-        font-size: 0.75rem !important;
-        font-weight: 700 !important;
-        text-transform: uppercase !important;
-        letter-spacing: 0.08em !important;
-        color: #475569 !important;
+        font-size: 0.88rem !important;
+        font-weight: 600 !important;
+        color: var(--ink) !important;
         margin-bottom: 12px;
         padding-bottom: 8px;
-        border-bottom: 1px solid #F1F5F9;
+        border-bottom: 1px solid var(--rule-soft);
+        text-transform: none !important;
+        letter-spacing: 0 !important;
     }
-
-    /* Problem titles in result cards: Semi-bold Space Grotesk */
     .problem-title {
-        font-family: var(--font-heading) !important;
-        font-size: 1.02rem !important;
+        font-family: var(--font-serif) !important;
+        font-size: 1.06rem !important;
         font-weight: 600 !important;
-        letter-spacing: -0.01em !important;
+        letter-spacing: -0.005em !important;
         line-height: 1.35 !important;
+        color: var(--ink) !important;
+        text-decoration: none !important;
+    }
+    .problem-title:hover {
+        text-decoration: underline !important;
+        text-decoration-color: var(--blue) !important;
+        text-underline-offset: 3px;
     }
     .problem-code {
         font-family: var(--font-mono) !important;
-        font-size: 0.80rem !important;
+        font-size: 0.78rem !important;
         font-weight: 500 !important;
-        color: #64748B !important;
-        letter-spacing: -0.01em !important;
+        color: #7B8593 !important;
     }
 
-    /* === 6. INPUTS & FORM CONTROLS === */
+    /* 6. Inputs & buttons */
     .stTextInput input,
     .stTextArea textarea {
-        background-color: #FFFFFF !important;
-        border: 1px solid #E2E8F0 !important;
-        border-radius: 10px !important;
-        color: #0F172A !important;
+        background-color: var(--sheet) !important;
+        border: 1px solid var(--rule) !important;
+        border-radius: 2px !important;
+        color: var(--ink) !important;
         font-family: var(--font-body) !important;
-        font-size: 0.92rem !important;
-        line-height: 1.5 !important;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
-        padding: 10px 14px !important;
-        transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+        font-size: 0.95rem !important;
+        line-height: 1.55 !important;
+        padding: 10px 12px !important;
+        box-shadow: none !important;
     }
     .stTextInput input:focus,
     .stTextArea textarea:focus {
-        border-color: #6366F1 !important;
-        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18) !important;
+        border-color: var(--blue) !important;
+        box-shadow: 0 0 0 2px rgba(36, 86, 166, 0.18) !important;
         outline: none !important;
     }
     div[data-baseweb="select"] > div {
-        background-color: #FFFFFF !important;
-        border: 1px solid #E2E8F0 !important;
-        border-radius: 10px !important;
+        background-color: var(--sheet) !important;
+        border: 1px solid var(--rule) !important;
+        border-radius: 2px !important;
         font-family: var(--font-body) !important;
+        box-shadow: none !important;
     }
     div[data-baseweb="select"] > div:focus-within {
-        border-color: #6366F1 !important;
-        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18) !important;
+        border-color: var(--blue) !important;
+        box-shadow: 0 0 0 2px rgba(36, 86, 166, 0.18) !important;
     }
-    
-    /* Primary Action Buttons: Body font, medium weight 500 */
-    button, button[kind="primary"], .stButton > button {
+    button, .stButton > button, button[kind="primary"] {
         font-family: var(--font-body) !important;
-        font-weight: 500 !important;
-        font-size: 0.92rem !important;
-        letter-spacing: 0.01em !important;
+        font-weight: 600 !important;
+        font-size: 0.93rem !important;
+        border-radius: 2px !important;
     }
     button[kind="primary"] {
-        background-color: #6366F1 !important;
+        background-color: var(--blue) !important;
         color: #FFFFFF !important;
-        border: none !important;
-        border-radius: 10px !important;
+        border: 1px solid var(--blue) !important;
         padding: 10px 20px !important;
-        box-shadow: 0 2px 6px rgba(99, 102, 241, 0.25) !important;
-        transition: background-color 0.15s ease !important;
+        box-shadow: none !important;
     }
-    button[kind="primary"]:hover {
-        background-color: #4F46E5 !important;
+    button[kind="primary"]:hover { background-color: var(--blue-deep) !important; border-color: var(--blue-deep) !important; }
+    button[kind="primary"] *, button[kind="primary"] p, button[kind="primary"] span, button[kind="primary"] div {
+        color: #FFFFFF !important;
+        font-weight: 600 !important;
     }
-
-    /* Slider Font Harmonization (Body font with Tabular Numerals) */
+    button[kind="secondary"], .stButton > button:not([kind="primary"]) {
+        background-color: var(--sheet) !important;
+        color: var(--ink) !important;
+        border: 1px solid var(--rule) !important;
+    }
     div[data-testid="stSlider"] * {
         font-family: var(--font-body) !important;
         font-variant-numeric: tabular-nums !important;
     }
     div[data-testid="stSlider"] div[data-testid="stTickBarMin"],
     div[data-testid="stSlider"] div[data-testid="stTickBarMax"] {
-        font-family: var(--font-body) !important;
         font-size: 0.78rem !important;
-        color: #64748B !important;
-        font-variant-numeric: tabular-nums !important;
+        color: var(--muted) !important;
     }
 
-    /* === 7. MULTISELECT CHIPS (NO TRUNCATION) === */
-    div[data-baseweb="tag"] {
-        background-color: #EEF2FF !important;
-        border: 1px solid #C7D2FE !important;
-        border-radius: 16px !important;
+    /* 7. Multiselect chips */
+    span[data-baseweb="tag"] {
+        background-color: var(--blue-tint) !important;
+        border: 1px solid #C5D6EE !important;
+        border-radius: 2px !important;
         max-width: 100% !important;
         height: auto !important;
-        padding: 4px 10px !important;
+        padding: 3px 8px !important;
         margin: 3px !important;
     }
-    div[data-baseweb="tag"] span {
-        color: #4338CA !important;
+    .main span[data-baseweb="tag"] span,
+    .main span[data-baseweb="tag"] p,
+    span[data-baseweb="tag"] span {
+        color: var(--blue-deep) !important;
+        background-color: transparent !important;
         font-family: var(--font-body) !important;
         font-size: 0.82rem !important;
         font-weight: 500 !important;
@@ -370,118 +385,106 @@ st.markdown("""
         text-overflow: unset !important;
         overflow: visible !important;
     }
-    div[data-baseweb="tag"] svg {
-        fill: #6366F1 !important;
-    }
+    span[data-baseweb="tag"] svg { fill: var(--blue-deep) !important; }
 
-    /* === 8. DIFFICULTY BADGES & SCORE PILLS === */
-    /* Difficulty Badges: Body font, uppercase, small, slight letter-spacing */
+    /* 8. Difficulty tags & score labels */
     .badge-pill {
         display: inline-block;
-        padding: 3px 10px;
-        border-radius: 14px;
+        padding: 2px 7px;
+        border-radius: 2px;
         font-family: var(--font-body) !important;
         font-size: 0.72rem !important;
         font-weight: 600 !important;
-        letter-spacing: 0.05em !important;
-        text-transform: uppercase !important;
+        letter-spacing: 0.01em !important;
+        text-transform: none !important;
+        line-height: 1.4 !important;
     }
-    .badge-beginner  { background: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0; }
-    .badge-easy      { background: #E0F2FE; color: #0369A1; border: 1px solid #BAE6FD; }
-    .badge-medium    { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; }
-    .badge-hard      { background: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA; }
-    .badge-challenge { background: #F3E8FF; color: #7E22CE; border: 1px solid #E9D5FF; }
-
-    /* Score Pills: Mono font, tabular numbers */
+    .badge-beginner  { background: #E8F3F1; color: #1F5F5A; border: 1px solid #B7D8D2; }
+    .badge-easy      { background: #EAF1FA; color: #2456A6; border: 1px solid #BFD2EB; }
+    .badge-medium    { background: #FBF3E2; color: #8A5A12; border: 1px solid #E8D2A6; }
+    .badge-hard      { background: #FBEAE7; color: #9B3024; border: 1px solid #EBC1BA; }
+    .badge-challenge { background: #F3ECF6; color: #6B3F7A; border: 1px solid #D5C2DE; }
     .score-pill {
         display: inline-block;
-        padding: 3px 10px;
-        border-radius: 14px;
+        padding: 2px 7px;
+        border-radius: 2px;
         font-family: var(--font-mono) !important;
-        font-size: 0.74rem !important;
+        font-size: 0.72rem !important;
         font-weight: 500 !important;
-        letter-spacing: -0.01em !important;
+        letter-spacing: 0 !important;
         font-variant-numeric: tabular-nums !important;
-        background: #EEF2FF;
-        color: #4338CA;
-        border: 1px solid #C7D2FE;
+        background: #F1F4F7;
+        color: var(--ink-soft);
+        border: 1px solid var(--rule);
     }
 
-    /* === 9. MODE COMPARISON METRIC CARDS === */
+    /* 9. Mode comparison summary strips */
     .comp-metric-card {
-        background: #FFFFFF;
-        border-radius: 12px;
-        padding: 14px 18px;
-        border: 1px solid #E3E7F0;
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+        background: var(--sheet);
+        border: 1px solid var(--rule);
+        border-left: 3px solid var(--blue);
+        border-radius: 2px;
+        padding: 13px 18px;
     }
-    .comp-metric-1 { border-top: 3px solid #6366F1; } /* Indigo */
-    .comp-metric-2 { border-top: 3px solid #14B8A6; } /* Teal */
-    .comp-metric-3 { border-top: 3px solid #F59E0B; } /* Amber */
+    .comp-metric-1 { border-left-color: var(--blue); }
+    .comp-metric-2 { border-left-color: var(--teal); }
+    .comp-metric-3 { border-left-color: var(--ochre); }
     .comp-metric-label {
-        color: #64748B;
+        color: var(--muted);
         font-family: var(--font-body) !important;
-        font-size: 0.74rem !important;
-        font-weight: 600 !important;
-        text-transform: uppercase !important;
-        letter-spacing: 0.06em !important;
+        font-size: 0.82rem !important;
+        font-weight: 500 !important;
+        text-transform: none !important;
+        letter-spacing: 0 !important;
     }
     .comp-metric-val {
-        color: #0F172A;
-        font-family: var(--font-heading) !important;
-        font-size: 1.7rem !important;
-        font-weight: 700 !important;
+        color: var(--ink);
+        font-family: var(--font-serif) !important;
+        font-size: 1.85rem !important;
+        font-weight: 600 !important;
         margin-top: 2px;
         letter-spacing: -0.02em !important;
         font-variant-numeric: tabular-nums !important;
     }
-
-    /* Side-by-Side Result Card Accents */
     .mode-card {
-        background: #FFFFFF;
-        border: 1px solid #E3E7F0;
-        border-radius: 10px;
+        background: var(--sheet);
+        border: 1px solid var(--rule);
+        border-left: 3px solid var(--faint);
+        border-radius: 2px;
         padding: 12px 16px;
         margin-bottom: 10px;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
     }
-    .mode-card-kw   { border-left: 4px solid #94A3B8; }
-    .mode-card-sem  { border-left: 4px solid #14B8A6; }
-    .mode-card-both { border-left: 4px solid #6366F1; }
+    .mode-card-kw   { border-left-color: #55606E; }
+    .mode-card-sem  { border-left-color: var(--teal); }
+    .mode-card-both { border-left-color: var(--blue); }
 
-    /* === 10. PROBLEM PREVIEW SECTION LABELS, CODE BLOCKS & EXPANDERS === */
+    /* 10. Expanders, previews, code & tables */
     div[data-testid="stExpander"] {
-        background: #FFFFFF !important;
-        border-radius: 10px !important;
-        border: 1px solid #E3E7F0 !important;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+        background: #FCFCFD !important;
+        border-radius: 2px !important;
+        border: 1px solid var(--rule) !important;
+        box-shadow: none !important;
         margin-top: 8px !important;
     }
-    div[data-testid="stExpander"] summary {
-        padding: 8px 14px !important;
-    }
+    div[data-testid="stExpander"] summary { padding: 8px 14px !important; }
     div[data-testid="stExpander"] summary * {
-        color: #475569 !important;
+        color: var(--ink-soft) !important;
         font-family: var(--font-body) !important;
-        font-size: 0.85rem !important;
+        font-size: 0.86rem !important;
         font-weight: 600 !important;
     }
-    
-    /* Small uppercase labels for preview */
     .preview-label {
         font-family: var(--font-body) !important;
-        font-size: 0.72rem !important;
-        font-weight: 700 !important;
-        letter-spacing: 0.08em !important;
-        text-transform: uppercase !important;
-        color: #64748B !important;
+        font-size: 0.8rem !important;
+        font-weight: 600 !important;
+        letter-spacing: 0 !important;
+        text-transform: none !important;
+        color: var(--muted) !important;
         margin-top: 14px;
         margin-bottom: 4px;
-        padding-bottom: 2px;
-        border-bottom: 1px solid #F1F5F9;
+        padding-bottom: 3px;
+        border-bottom: 1px solid var(--rule-soft);
     }
-
-    /* Code Blocks & Monospace Snippets: JetBrains Mono */
     code, pre, pre code,
     div[data-testid="stCodeBlock"] *,
     div[data-testid="stCodeBlock"] pre,
@@ -490,9 +493,21 @@ st.markdown("""
     .stMarkdown code,
     .stCode * {
         font-family: var(--font-mono) !important;
-        font-size: 0.84rem !important;
-        line-height: 1.5 !important;
+        font-size: 0.82rem !important;
+        line-height: 1.55 !important;
     }
+    div[data-testid="stPlotlyChart"] {
+        background: #FBFCFD;
+        border: 1px solid #D5DCE4;
+        border-radius: 2px;
+        padding: 6px;
+    }
+    div[data-testid="stDataFrame"] {
+        border: 1px solid var(--rule);
+        border-radius: 2px;
+        background: var(--sheet);
+    }
+    div[data-testid="stAlert"] { border-radius: 2px !important; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -589,32 +604,33 @@ def render_problem_latex(raw_text):
 # ----------------- SIDEBAR -----------------
 with st.sidebar:
     st.markdown("""
-    <div style="margin-bottom: 1.2rem;">
-        <h2 class="sidebar-title" style="color: #FFFFFF !important; margin: 0; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em;">Deja Code</h2>
-        <p class="sidebar-subtitle" style="color: #CBD5E1 !important; margin-top: 4px; font-size: 0.82rem; font-weight: 500;">Competitive Programming Search & Recs</p>
+    <div style="margin-bottom: 0.2rem;">
+        <h2 class="sidebar-title">DéjàCode</h2>
+        <p class="sidebar-subtitle">Problem-set index for competitive programming</p>
     </div>
     """, unsafe_allow_html=True)
-    
-    st.markdown('<div style="height: 1px; background: rgba(255,255,255,0.12); margin-bottom: 1.2rem;"></div>', unsafe_allow_html=True)
-    
+
+    st.markdown('<div class="side-rule"></div>', unsafe_allow_html=True)
+
     if df is not None:
-        st.metric("Problems Indexed", f"{len(df):,}")
+        st.metric("Problems indexed", f"{len(df):,}")
         clusters_count = df["cluster"].nunique() if "cluster" in df.columns else 0
-        st.metric("Concept Clusters", f"{clusters_count}")
-        st.metric("Total Submissions Indexed", f"{df['total_submissions'].sum():,}")
-    
+        st.metric("Concept clusters", f"{clusters_count}")
+        if "total_submissions" in df.columns:
+            st.metric("Submissions indexed", f"{df['total_submissions'].sum():,}")
+
     st.markdown("""
-    <div class="sidebar-footer" style="margin-top: 2.2rem; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.74rem; color: #94A3B8 !important; line-height: 1.5;">
-        Engineered with Sentence-Transformers, scikit-learn, UMAP, and Streamlit.<br>
-        <a href="https://github.com/visshalb2007/dejacode" target="_blank" style="color: #818CF8 !important; text-decoration: none; font-weight: 600;">GitHub Repository</a>
+    <div class="sidebar-footer">
+        Sentence-Transformers, scikit-learn, UMAP and Streamlit.<br>
+        <a href="https://github.com/visshalb2007/dejacode" target="_blank">Source on GitHub</a>
     </div>
     """, unsafe_allow_html=True)
 
 # ----------------- MAIN HEADER (NON-REDUNDANT) -----------------
 st.markdown("""
-<div style="margin-bottom: 1.4rem;">
-    <h1 class="page-title">Problem Search & Recommendations</h1>
-    <p class="page-subtitle">Algorithmic similarity discovery, topic clustering, and adaptive difficulty progression for CodeChef</p>
+<div class="page-head">
+    <h1 class="page-title">Problem search &amp; recommendations</h1>
+    <p class="page-subtitle">Find the algorithm behind the story. Search 1,429 CodeChef problems by meaning, compare retrieval modes, browse topic clusters, and pick what to solve next.</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -656,15 +672,13 @@ with tabs[0]:
         search_clicked = st.button("Search Problems", type="primary", use_container_width=True)
 
     with col_right:
-        st.markdown('<div class="control-card">', unsafe_allow_html=True)
-        st.markdown('<div class="control-card-header">Search Controls</div>', unsafe_allow_html=True)
+        st.markdown('<div class="control-card-header">Search controls</div>', unsafe_allow_html=True)
         mode = st.radio("Search Mode", ["hybrid", "semantic", "keyword"], index=0)
         alpha = 0.65
         if mode == "hybrid":
             alpha = st.slider("Dense / Sparse Weight (alpha)", 0.0, 1.0, 0.65, 0.05, help="1.0 = Pure Semantic Dense, 0.0 = Pure Sparse Keyword")
         k_results = st.slider("Max Results", 3, 20, 5)
         diff_filter = st.selectbox("Difficulty Filter", ["All"] + DIFF_ORDER)
-        st.markdown('</div>', unsafe_allow_html=True)
 
     if q.strip():
         scores = searcher.scores(q, mode=mode, alpha=alpha)
@@ -678,9 +692,9 @@ with tabs[0]:
         
         top_k = results_df.head(k_results)
         
-        st.markdown(f'<div class="section-heading">Top {len(top_k)} Matching Problems ({mode} mode)</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="section-heading">Top {len(top_k)} matches ({mode} mode)</div>', unsafe_allow_html=True)
         
-        for _, row in top_k.iterrows():
+        for rank, (_, row) in enumerate(top_k.iterrows(), 1):
             diff = str(row.get("difficulty", "medium")).lower()
             badge_class = f"badge-{diff}" if diff in DIFF_ORDER else "badge-medium"
             codechef_link = f"https://www.codechef.com{row['link']}" if str(row.get("link", "")).startswith("/") else f"https://www.codechef.com/problems/{row.get('qcode', '')}"
@@ -689,20 +703,20 @@ with tabs[0]:
             with st.container():
                 st.markdown(f"""
                 <div class="white-card">
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
                         <div>
                             <h4 style="margin: 0;">
-                                <a href="{codechef_link}" target="_blank" class="problem-title" style="text-decoration: none; color: #4338CA;">{row.get('title', 'Unknown')}</a>
+                                <span class="rank">{rank:02d}</span><a href="{codechef_link}" target="_blank" class="problem-title">{row.get('title', 'Unknown')}</a>
                                 <span class="problem-code">({row.get('qcode', 'N/A')})</span>
                             </h4>
                         </div>
-                        <div style="display: flex; align-items: center; gap: 8px;">
-                            <span class="badge-pill {badge_class}">{diff.upper()}</span>
-                            <span class="score-pill">Score: {row['score']:.3f}</span>
+                        <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+                            <span class="badge-pill {badge_class}">{diff.capitalize()}</span>
+                            <span class="score-pill">score {row['score']:.3f}</span>
                         </div>
                     </div>
-                    <div style="margin-top: 8px; font-size: 0.84rem; color: #64748B;">
-                        <strong>Tags:</strong> {tags_str} &nbsp;|&nbsp; 
+                    <div style="margin-top: 8px; font-size: 0.84rem; color: #5B6470;">
+                        <strong>Tags:</strong> {tags_str} &nbsp;&nbsp;
                         <strong>Cluster:</strong> {row.get('cluster_label', 'N/A')}
                     </div>
                 </div>
@@ -742,21 +756,21 @@ with tabs[1]:
         with m_col1:
             st.markdown(f"""
             <div class="comp-metric-card comp-metric-1">
-                <div class="comp-metric-label">Shared Problems in Top-K</div>
+                <div class="comp-metric-label">Shared problems in top-k</div>
                 <div class="comp-metric-val">{len(common)} / {k_comp}</div>
             </div>
             """, unsafe_allow_html=True)
         with m_col2:
             st.markdown(f"""
             <div class="comp-metric-card comp-metric-2">
-                <div class="comp-metric-label">Jaccard Similarity Overlap</div>
+                <div class="comp-metric-label">Jaccard overlap</div>
                 <div class="comp-metric-val">{jaccard:.2f}</div>
             </div>
             """, unsafe_allow_html=True)
         with m_col3:
             st.markdown(f"""
             <div class="comp-metric-card comp-metric-3">
-                <div class="comp-metric-label">Novel Semantic Discoveries</div>
+                <div class="comp-metric-label">Semantic discoveries</div>
                 <div class="comp-metric-val">{len(sem_codes - kw_codes)}</div>
             </div>
             """, unsafe_allow_html=True)
@@ -765,12 +779,12 @@ with tabs[1]:
         c_left, c_right = st.columns(2)
 
         with c_left:
-            st.markdown('<div class="section-heading" style="margin: 0 0 4px 0 !important; font-size: 1.02rem !important;">Sparse Keyword (TF-IDF)</div>', unsafe_allow_html=True)
+            st.markdown('<div class="section-heading" style="margin: 0 0 4px 0 !important; font-size: 1.1rem !important;">Sparse keyword (TF-IDF)</div>', unsafe_allow_html=True)
             st.caption("Matches exact word tokens (often distracted by narrative words like Chef, city, game).")
             for rank, (_, row) in enumerate(kw_df.iterrows(), 1):
                 is_shared = row["qcode"] in common
                 card_class = "mode-card mode-card-both" if is_shared else "mode-card mode-card-kw"
-                shared_tag = " <span class='score-pill' style='margin-left: 6px;'>In Both</span>" if is_shared else ""
+                shared_tag = " <span class='score-pill' style='margin-left: 6px;'>In both</span>" if is_shared else ""
                 diff = str(row.get("difficulty", "medium")).lower()
                 badge_class = f"badge-{diff}" if diff in DIFF_ORDER else "badge-medium"
                 link = f"https://www.codechef.com{row['link']}" if str(row.get("link", "")).startswith("/") else f"https://www.codechef.com/problems/{row.get('qcode', '')}"
@@ -778,23 +792,23 @@ with tabs[1]:
                 st.markdown(f"""
                 <div class="{card_class}">
                     <div style="font-weight: 600;">
-                        #{rank}. <a href="{link}" target="_blank" class="problem-title" style="text-decoration: none; color: #1E293B;">{row['title']}</a> 
+                        <span class="rank">{rank:02d}</span><a href="{link}" target="_blank" class="problem-title">{row['title']}</a> 
                         <span class="problem-code">({row['qcode']})</span>{shared_tag}
                     </div>
-                    <div style="font-size: 0.82rem; color: #64748B; margin-top: 6px; display: flex; align-items: center; gap: 8px;">
-                        <span class="badge-pill {badge_class}">{diff.upper()}</span>
-                        <span class="score-pill">Score: {row['score']:.3f}</span>
+                    <div style="font-size: 0.82rem; color: #5B6470; margin-top: 6px; display: flex; align-items: center; gap: 6px;">
+                        <span class="badge-pill {badge_class}">{diff.capitalize()}</span>
+                        <span class="score-pill">score {row['score']:.3f}</span>
                     </div>
                 </div>
                 """, unsafe_allow_html=True)
 
         with c_right:
-            st.markdown('<div class="section-heading" style="margin: 0 0 4px 0 !important; font-size: 1.02rem !important;">Dense Semantic (MiniLM-L6-v2)</div>', unsafe_allow_html=True)
+            st.markdown('<div class="section-heading" style="margin: 0 0 4px 0 !important; font-size: 1.1rem !important;">Dense semantic (MiniLM-L6-v2)</div>', unsafe_allow_html=True)
             st.caption("Matches conceptual problem meaning and algorithm abstraction across disparate stories.")
             for rank, (_, row) in enumerate(sem_df.iterrows(), 1):
                 is_shared = row["qcode"] in common
                 card_class = "mode-card mode-card-both" if is_shared else "mode-card mode-card-sem"
-                shared_tag = " <span class='score-pill' style='margin-left: 6px;'>In Both</span>" if is_shared else " <span class='badge-pill badge-beginner' style='margin-left: 6px;'>Semantic Match</span>"
+                shared_tag = " <span class='score-pill' style='margin-left: 6px;'>In both</span>" if is_shared else " <span class='badge-pill badge-beginner' style='margin-left: 6px;'>Semantic only</span>"
                 diff = str(row.get("difficulty", "medium")).lower()
                 badge_class = f"badge-{diff}" if diff in DIFF_ORDER else "badge-medium"
                 link = f"https://www.codechef.com{row['link']}" if str(row.get("link", "")).startswith("/") else f"https://www.codechef.com/problems/{row.get('qcode', '')}"
@@ -802,12 +816,12 @@ with tabs[1]:
                 st.markdown(f"""
                 <div class="{card_class}">
                     <div style="font-weight: 600;">
-                        #{rank}. <a href="{link}" target="_blank" class="problem-title" style="text-decoration: none; color: #1E293B;">{row['title']}</a> 
+                        <span class="rank">{rank:02d}</span><a href="{link}" target="_blank" class="problem-title">{row['title']}</a> 
                         <span class="problem-code">({row['qcode']})</span>{shared_tag}
                     </div>
-                    <div style="font-size: 0.82rem; color: #64748B; margin-top: 6px; display: flex; align-items: center; gap: 8px;">
-                        <span class="badge-pill {badge_class}">{diff.upper()}</span>
-                        <span class="score-pill">Score: {row['score']:.3f}</span>
+                    <div style="font-size: 0.82rem; color: #5B6470; margin-top: 6px; display: flex; align-items: center; gap: 6px;">
+                        <span class="badge-pill {badge_class}">{diff.capitalize()}</span>
+                        <span class="score-pill">score {row['score']:.3f}</span>
                     </div>
                 </div>
                 """, unsafe_allow_html=True)
@@ -842,18 +856,18 @@ with tabs[2]:
         
         # Difficulty color mapping consistent with badges
         DIFF_COLOR_MAP = {
-            "beginner": "#10B981", # Green
-            "easy": "#0EA5E9",     # Cyan
-            "medium": "#F59E0B",   # Amber
-            "hard": "#EF4444",     # Red
-            "challenge": "#8B5CF6" # Purple
+            "beginner": "#1F6F6B",  # teal ink
+            "easy": "#2456A6",      # proposition blue
+            "medium": "#A86A12",    # ochre
+            "hard": "#B23A2C",      # theorem red
+            "challenge": "#6B3F7A"  # plum
         }
         
         # Vivid categorical palette for clusters
         CLUSTER_VIVID_PALETTE = [
-            "#6366F1", "#14B8A6", "#F59E0B", "#EC4899", 
-            "#3B82F6", "#10B981", "#8B5CF6", "#F97316", 
-            "#06B6D4", "#E11D48", "#84CC16", "#A855F7"
+            "#2456A6", "#B23A2C", "#A86A12", "#1F6F6B",
+            "#6B3F7A", "#55606E", "#A8592E", "#3E6FA3",
+            "#4F7A52", "#7A3E5C"
         ]
         
         fig = go.Figure()
@@ -885,23 +899,23 @@ with tabs[2]:
         fig.update_layout(
             title=dict(
                 text=f"2D Problem Semantic Space ({len(filtered_plot):,} problems shown)",
-                font=dict(family="Space Grotesk, sans-serif", size=15)
+                font=dict(family="Literata, Georgia, serif", size=16, color="#14181F")
             ),
-            font=dict(family="Inter, sans-serif"),
-            height=580,
-            paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="rgba(0,0,0,0)",
+            font=dict(family="Public Sans, sans-serif", color="#33404F"),
+            height=760,
+            paper_bgcolor="#FBFCFD",
+            plot_bgcolor="#FBFCFD",
             template="plotly_white",
-            legend=dict(orientation="h", yanchor="bottom", y=-0.28, xanchor="center", x=0.5),
-            margin=dict(l=10, r=10, t=35, b=60),
-            xaxis=dict(title="UMAP Component 1", showgrid=True, gridcolor="#E2E8F0", zeroline=False),
-            yaxis=dict(title="UMAP Component 2", showgrid=True, gridcolor="#E2E8F0", zeroline=False)
+            legend=dict(orientation="h", yanchor="top", y=-0.18, xanchor="center", x=0.5, font=dict(size=10)),
+            margin=dict(l=10, r=10, t=40, b=220),
+            xaxis=dict(title="UMAP component 1", showgrid=True, gridcolor="#DFE5EC", zeroline=False),
+            yaxis=dict(title="UMAP component 2", showgrid=True, gridcolor="#DFE5EC", zeroline=False)
         )
         st.plotly_chart(fig, use_container_width=True)
         
         summary_path = "out/cluster_summary.csv"
         if os.path.exists(summary_path):
-            st.markdown('<div class="section-heading" style="margin: 18px 0 10px 0 !important; font-size: 1.05rem !important;">Cluster Profiles & Exemplar Medoids</div>', unsafe_allow_html=True)
+            st.markdown('<div class="section-heading" style="margin: 18px 0 10px 0 !important; font-size: 1.15rem !important;">Cluster profiles &amp; exemplar medoids</div>', unsafe_allow_html=True)
             sum_df = pd.read_csv(summary_path)
             st.dataframe(
                 sum_df[["cluster_id", "top_topic_tags", "top_tfidf_terms", "size", "exemplar_1", "exemplar_2"]],
@@ -956,8 +970,7 @@ with tabs[3]:
     sol_map = get_accepted_solution_map()
 
     # Controls Container Card
-    st.markdown('<div class="control-card">', unsafe_allow_html=True)
-    st.markdown('<div class="control-card-header">Select Solved Problems & Progression Goal</div>', unsafe_allow_html=True)
+    st.markdown('<div class="control-card-header">Select solved problems and progression goal</div>', unsafe_allow_html=True)
     
     preset = st.radio("Quick History Presets", ["None", "Beginner: FLOW017, CFRTEST", "Easy: SUMPAIR, CHEFLCM", "Medium: ANDTUPLE, DIVSUBS"], horizontal=True)
     
@@ -995,7 +1008,6 @@ with tabs[3]:
         step_val = 1 if "+1" in step_choice else (0 if "0" in step_choice else -1)
         k_recs = st.slider("Recommendations Count", 3, 10, 5)
 
-    st.markdown('</div>', unsafe_allow_html=True)
 
     # Clearly separated recommendations section
     st.markdown('<div style="height: 24px;"></div>', unsafe_allow_html=True)
@@ -1005,8 +1017,8 @@ with tabs[3]:
         recs_df = recommend_next(solved_codes, df, emb, k=k_recs, step=step_val)
 
         if not recs_df.empty:
-            target_tier_name = recs_df.iloc[0]['difficulty'].upper()
-            st.markdown(f'<div class="section-heading" style="margin-bottom: 14px !important;">Recommended Next Problems ({target_tier_name} tier)</div>', unsafe_allow_html=True)
+            target_tier_name = str(recs_df.iloc[0]['difficulty']).capitalize()
+            st.markdown(f'<div class="section-heading" style="margin-bottom: 14px !important;">Recommended next problems ({target_tier_name} tier)</div>', unsafe_allow_html=True)
 
             for idx, (_, rec) in enumerate(recs_df.iterrows(), 1):
                 diff = str(rec.get("difficulty", "medium")).lower()
@@ -1016,6 +1028,11 @@ with tabs[3]:
                 acc_rate = f"{rec.get('acceptance_rate', 0.0) * 100:.1f}%" if "acceptance_rate" in rec else "N/A"
                 accepted_n = f"{int(rec.get('accepted_count', 0)):,}" if "accepted_count" in rec else "N/A"
                 subs_n = f"{int(rec.get('total_submissions', 0)):,}" if "total_submissions" in rec else "N/A"
+                acceptance_html = (
+                    f"<strong>Acceptance:</strong> {acc_rate} ({accepted_n} of {subs_n} accepted)"
+                    if "acceptance_rate" in rec and "total_submissions" in rec
+                    else "<strong>Acceptance:</strong> not available in this checkout"
+                )
 
                 with st.container():
                     st.markdown(f"""
@@ -1023,18 +1040,18 @@ with tabs[3]:
                         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                             <div>
                                 <h4 style="margin: 0;">
-                                    #{idx}. <a href="{link}" target="_blank" class="problem-title" style="text-decoration: none; color: #4338CA;">{rec.get('title', 'Unknown')}</a>
+                                    <span class="rank">{idx:02d}</span><a href="{link}" target="_blank" class="problem-title">{rec.get('title', 'Unknown')}</a>
                                     <span class="problem-code">({rec.get('qcode', 'N/A')})</span>
                                 </h4>
                             </div>
                             <div style="display: flex; align-items: center; gap: 8px;">
-                                <span class="badge-pill {badge_class}">{diff.upper()}</span>
-                                <span class="score-pill">Concept Sim: {rec.get('similarity', 0.0):.3f}</span>
+                                <span class="badge-pill {badge_class}">{diff.capitalize()}</span>
+                                <span class="score-pill">concept sim {rec.get('similarity', 0.0):.3f}</span>
                             </div>
                         </div>
-                        <div style="margin-top: 8px; font-size: 0.84rem; color: #64748B;">
-                            <strong>Tags:</strong> {tags_str} &nbsp;|&nbsp;
-                            <strong>Acceptance Rate:</strong> {acc_rate} ({accepted_n} / {subs_n} accepted)
+                        <div style="margin-top: 8px; font-size: 0.84rem; color: #5B6470;">
+                            <strong>Tags:</strong> {tags_str} &nbsp;&nbsp;
+                            {acceptance_html}
                         </div>
                     </div>
                     """, unsafe_allow_html=True)
