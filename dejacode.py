@@ -709,5 +709,6 @@ if __name__ == "__main__":
         if not recs.empty:
             recs.to_csv(f"{a.out}/recommendations.csv", index=False)
             print(f"\n=== Recommendations for Solved [{a.recommend_solved}] (Step: +{a.recommend_step}) ===")
-            print(recs[["qcode", "title", "difficulty", "similarity", "acceptance_rate"]].to_string(index=False))
+            show_cols = [c for c in ["qcode", "title", "difficulty", "similarity", "acceptance_rate"] if c in recs.columns]
+        print(recs[show_cols].to_string(index=False))
 
